@@ -62,4 +62,6 @@ While I’m still working on a comment, I need to see the words I’m commenting
 
 Deferring a refresh involves a trade-off. It preserves my selection, but I won’t see the agent’s revision until later. One possible optimization is to keep the paragraph I’m commenting on in place while other paragraphs refresh. [Live update design notes](https://github.com/albertwujj/agent-term/blob/main/docs/dev/maintainer/md-live-updates-design.md)
 
+## A writing tool
+
 These features have made AgentTerm a drafting tool in its own right. [Try it](https://github.com/albertwujj/agent-term/blob/main/docs/plan.md).
