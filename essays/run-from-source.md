@@ -51,6 +51,6 @@ flowchart LR
 
 ## A tool I can keep improving
 
-Coding agents make it practical to change and personalize the tools we use. With the source at hand, we can ask for a fix and try it the next time we use the tool. [AgentTerm](https://github.com/albertwujj/agent-term) is where we run the agents that improve those tools. That includes AgentTerm itself.
+Coding agents make it practical to change and personalize the tools we use. With the source at hand, we can ask for a fix and try it the next time we use the tool. [AgentTerm](https://github.com/albertwujj/agent-term) is one such tool, and it can build and improve AgentTerm itself as well as help with all kinds of work.
 
 [Try it and tinker with it](https://github.com/albertwujj/agent-term#quick-start).
