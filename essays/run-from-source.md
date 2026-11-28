@@ -49,8 +49,8 @@ flowchart LR
 
 *Source edits reuse cached Windows dependencies. Dependency changes create a new cache generation, letting older windows keep using the previous one.*
 
-## A terminal I can keep changing
+## A tool I can keep improving
 
-Coding agents make it practical to change and personalize the tools I use. With the source at hand, I can ask for a fix and see the improvement the next time I use the tool. [AgentTerm](https://github.com/albertwujj/agent-term) is one of those tools. It's built to help you work better with AI CLIs. You can run agents in it to build and fix your tools, including the terminal itself.
+Coding agents make it practical to change and personalize the tools we use. With the source at hand, we can ask for a fix and try it the next time we use the tool. [AgentTerm](https://github.com/albertwujj/agent-term) is where we run the agents that improve those tools. That includes AgentTerm itself.
 
 [Try it and tinker with it](https://github.com/albertwujj/agent-term#quick-start).

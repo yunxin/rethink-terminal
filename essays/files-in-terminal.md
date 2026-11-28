@@ -38,30 +38,28 @@ I want the whole window available for the part of the work I am focused on. The 
 
 Closing a view leaves the file available. The viewer picker prioritizes what I have opened and what the session has shown. I can type part of a name to find a document or image again. It also searches nearby files, starting with the project, so I can open something the agent has never mentioned. This lets me bring in earlier information from outside the current session.
 
-## Technical notes: two partners working at once
+## Technical notes on asynchronous document review
 
-The agent and I are two partners working on the same document. An AI CLI turn can take a while, so I want to keep reading and preparing feedback while it works on earlier comments. Either of us can have something new while the other is still busy.
+While the agent revises one passage, I can already be drafting feedback on another. That overlap shapes how AgentTerm records the discussion and when it shows me a new revision.
 
-### Separate records, one writer each
+### Event sourcing
 
-My writing on the rendered page is a proposal; the agent applies it to the document. That gives the document one writer. The [agent-threads](https://github.com/albertwujj/agent-threads) protocol keeps two separate records of the discussion: the viewer records my comments and proposals; the agent records its replies and thread updates. The viewer combines them beside the current document.
+When I send a proposed edit, the viewer saves my suggestion and the passage it refers to. The agent is the sole writer of the Markdown file. Once it revises the passage, it records its explanation and marks the proposal as addressed. I can then read the revision alongside my suggestion and the agent’s reasoning.
 
-Each side owns what it writes, reducing the risk of overwriting the other's new contribution. Once feedback is sent, we continue by adding follow-ups; the agent records corrections as new events too. The earlier discussion stays available while the document itself changes. We can keep contributing while the other side is working.
+The agent’s side of this exchange uses event sourcing. The viewer keeps a snapshot of my feedback, and the agent appends its replies and decisions to a separate journal. If the agent rewrites the sentence I selected, it can record where the discussion belongs in the revised text. The viewer applies those events in order so the explanation stays beside the passage even as the wording changes. [Agent Threads protocol](https://github.com/albertwujj/agent-threads/blob/main/contract.md)
 
 [![Two partners with separate records: the viewer records your comments and proposals, the lead agent revises the shared document and records its replies and updates, and the viewer brings the result and discussion together.](assets/two-partners.svg)](assets/two-partners.svg)
 
 The [storage design notes](https://github.com/albertwujj/agent-term/blob/main/docs/dev/maintainer/thread-history-design.md) explain how these records are kept.
 
-### Keep the meaning of a comment steady
+### Concurrency
 
-Suppose I queue a comment on a sentence that the agent then rewrites. When I reopen the comment, the viewer highlights the selected words. Moving the comment to the rewritten sentence could make it appear to refer to wording I never commented on and cause confusion.
+The agent can save a revision while I’m composing feedback. Loading it would rebuild the page and could interrupt my work.
 
-*Example in the viewer: the same passage with a comment thread open.*
+While I’m still working on a comment, I need to see the words I’m commenting on. If the agent rewrites those words, the viewer keeps the original passage on screen until I send or discard the comment.
 
-[![The preceding paragraph in AgentTerm with “When I reopen the comment, the viewer highlights the selected words.” highlighted and its comment and agent reply open below.](assets/comment-thread-highlight.png)](assets/comment-thread-highlight.png)
+[![AgentTerm highlights the sentence “When I reopen the comment, the viewer highlights the selected words.” The comment and the agent’s reply appear below it.](assets/comment-thread-highlight.png)](assets/comment-thread-highlight.png)
 
-Today, the viewer holds an update if it would interrupt my writing or the selected words are gone, and indicates that new content is waiting. That protects my comment's target, but can delay showing the agent's changes.
-
-Updating while I type can distract me; once I have queued a comment and closed its box, it makes more sense to show changes. I expect to keep tuning this balance between showing the latest work and preserving my focus. The [design notes](https://github.com/albertwujj/agent-term/blob/main/docs/dev/maintainer/md-live-updates-design.md) record the current tradeoffs.
+Deferring a refresh involves a trade-off. It preserves my selection, but I won’t see the agent’s revision until later. One possible optimization is to keep the paragraph I’m commenting on in place while other paragraphs refresh. [Live update design notes](https://github.com/albertwujj/agent-term/blob/main/docs/dev/maintainer/md-live-updates-design.md)
 
 These features have made AgentTerm a drafting tool in its own right. [Try it](https://github.com/albertwujj/agent-term/blob/main/docs/plan.md).
