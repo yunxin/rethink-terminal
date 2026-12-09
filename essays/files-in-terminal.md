@@ -28,7 +28,7 @@ Some terminals already render images directly. [Ghostty supports the Kitty graph
 
 I could open a document in an editor or an image in another app, but keeping it in the agent's window lets me design its placement and size to support the user's focus.
 
-The document can fill the window while I read it, so I can focus on it.
+The document can fill the window while I read it, with nothing to distract me. I can also give feedback inline without leaving it, keeping my train of thought.
 
 [![The same AgentTerm window with a document open, revised in place with an inline reply, and rolled up as focus returns to the conversation.](../docs/assets/viewer-window-changes-86df8ad3f2.gif)](../docs/assets/viewer-window-changes-86df8ad3f2.gif)
 
