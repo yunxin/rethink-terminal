@@ -28,15 +28,13 @@ Some terminals already render images directly. [Ghostty supports the Kitty graph
 
 I could open a document in an editor or an image in another app, but keeping it in the agent's window lets me design its placement and size to support the user's focus.
 
-The document can fill the window while I read it. When I send feedback, the view shrinks so I can see the agent pick it up. When I return to the terminal conversation, it rolls up. The agent's revised document comes forward again when it is ready to review.
+The document can fill the window while I read it, so I can focus on it.
 
 [![The same AgentTerm window with a document open, revised in place with an inline reply, and rolled up as focus returns to the conversation.](../docs/assets/viewer-window-changes-86df8ad3f2.gif)](../docs/assets/viewer-window-changes-86df8ad3f2.gif)
 
-Often I want both at once. In the combined view, the document stays in the middle, with the live terminal on one side and its scrollback on the other, both faint while I read. When one of my comments opens a question only I can answer, the agent asks it in the terminal, where conversation belongs. The question stands out there, and the thread beside my passage points to it.
+Often I want to switch to the terminal for longer back-and-forth discussions. In the combined view, the document stays in the middle, with the live terminal on one side and its scrollback on the other. Both are faint while my focus is on the document, and the terminal lights up when the conversation moves there.
 
 [![The combined view: a plan in the middle, where a comment's thread says the agent's answer is in the terminal; on the right, the agent's question about that comment at full contrast, with the rest of the terminal and the scrollback on the left faint.](assets/combined-view-question-eaf5ffd53226.png)](assets/combined-view-question-eaf5ffd53226.png)
-
-I want the whole window available for the part of the work I am focused on. The conversation and the document share it or take turns occupying it.
 
 ## Quick lookup
 
