@@ -6,7 +6,7 @@ My focus is no longer on every detail, but on understanding and steering AI. Tha
 
 So I have been building and experimenting with AgentTerm since January. It has become my portal to AI, where I shape an idea, turn it into working code, revisit the work later, and more ([demo](https://github.com/albertwujj/agent-term#demo)). These notes share the thinking behind its design.
 
-[![AgentTerm: upright agent windows with one focused document, an inline AI reply between passages, matching session tiles, and phone access.](docs/assets/agentterm-portal-upright-inline-ai-f31b98022622.jpg)](https://github.com/albertwujj/agent-term#demo)
+[![AgentTerm centers a document between two panes of faint terminal history. The agent’s reply stands out beside an inline comment.](docs/assets/agentterm-portal-combined-view-d8fcad2c0336.jpg)](https://github.com/albertwujj/agent-term#demo)
 
 ## Rethinking the terminal
 
