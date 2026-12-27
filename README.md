@@ -4,7 +4,7 @@ AI has fundamentally changed how I work.
 
 My focus is no longer on every detail, but on understanding and steering AI. That calls for reimagining the place where I work with AI agents, without being confined to its old form.
 
-So I have been building and experimenting with AgentTerm since January. It has become my portal to AI, where I shape an idea, turn it into working code, revisit the work later, and more ([demo](https://github.com/albertwujj/agent-term#demo)). These notes share the thinking behind its design.
+So I’ve been building and experimenting with AgentTerm since early 2026. It has become my portal to AI, where I shape an idea, turn it into working code, revisit the work later, and more ([demo](https://github.com/albertwujj/agent-term#demo)). These notes share the thinking behind its design.
 
 [![AgentTerm centers a document between two panes of faint terminal history. The agent’s reply stands out beside an inline comment.](docs/assets/agentterm-portal-combined-view-d8fcad2c0336.jpg)](https://github.com/albertwujj/agent-term#demo)
 
