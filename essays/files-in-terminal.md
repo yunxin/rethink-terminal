@@ -1,4 +1,4 @@
-# Why documents, code and images open right in the agent’s terminal window
+# Why documents come to my terminal and my terminal follows me into Chrome
 
 I like how a terminal conversation keeps moving. I ask a question, the agent responds, and I follow an idea into the next question. Together we focus on new ideas as they appear where my eyes already are.
 
@@ -67,3 +67,19 @@ Deferring a refresh involves a trade-off. It preserves my selection, but I won�
 ## A writing tool
 
 These features have made AgentTerm a drafting tool in its own right. [Try it](https://github.com/albertwujj/agent-term/blob/main/docs/plan.md).
+
+## My terminal follows me into Chrome
+
+I’d have liked to open web pages in the terminal window too, just as I open documents. But at work, I may need an approved browser, a managed device or a managed app to sign in. Many companies already allow Chrome under their security policies.
+
+So I turned it around. I leave [AgentTerm’s side panel](https://github.com/albertwujj/agent-term/blob/main/docs/chrome-panel.md) open in Chrome. When I click a pull request link in my terminal, **the terminal follows me to the page**, whichever agent I’m using.
+
+On a pull request about rate limits, a reviewer asks, “Can a client reset the count by reconnecting?” I select the question and ask my agent, “Do we have a test for this?”
+
+[![A reviewer’s question about reconnecting is selected on a pull request. I ask my agent to check for a test, with our conversation open in Chrome’s side panel.](assets/chrome-pull-request-3bc047ef015c.png)](assets/chrome-pull-request-3bc047ef015c.png)
+
+I can read my agent’s answer in the terminal panel and steer what it does next. During my review, the same panel stays open whether I scroll to another section or visit a new page.
+
+Often it’s easier for me to find the session than to pick out one pull request among a dozen GitHub tabs. In the Dock or on the taskbar, I recognize the session by [my own words](own-os-window.md#an-identity-for-each-lead-agent). From its window, one click takes me back to the last Chrome tab I used with that session. Choosing the session in AgentTerm’s picker takes me there too.
+
+That’s one less chance to get sidetracked.

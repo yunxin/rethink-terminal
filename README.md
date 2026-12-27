@@ -18,7 +18,7 @@ Agents show up when needed.
 
 Works like an installed app. Personalize it without the friction.
 
-### [Why documents, code and images open right in the agent’s terminal window](https://yunxin.github.io/rethink-terminal/files-in-terminal/)
+### [Why documents come to my terminal and my terminal follows me into Chrome](https://yunxin.github.io/rethink-terminal/files-in-terminal/)
 
 I can edit the rendered content to propose changes; my agent refines it and replies in place.
 
