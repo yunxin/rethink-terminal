@@ -19,7 +19,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-size: 18px; line-height: 1.65; }
 .page { max-width: 48rem; margin: 0 auto; padding: 2rem 1.75rem 3rem; overflow-wrap: break-word; }
-.site-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 3.5rem; font-size: 0.8rem; }
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 3.5rem; font-size: 0.8rem; }
 .site-header a { text-decoration: none; }
 .series-link { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
 .repo-link { white-space: nowrap; font-weight: 600; }
@@ -27,14 +27,12 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-size: 18px; 
 h1 { margin: 0 0 1.1rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 5.5vw, 3.15rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.14; text-wrap: balance; }
 .landing h1 { max-width: 25ch; }
 .rethink-word { white-space: nowrap; font-weight: 650; }
-/* Re blue, th yellow, i red, n blue, k green. */
+/* Re blue, th yellow, i red, nk blue, ing green. */
 .rethink-word > span:nth-child(1),
-.rethink-word > span:nth-child(2),
-.rethink-word > span:nth-child(6) { color: var(--accent-blue); }
-.rethink-word > span:nth-child(3),
-.rethink-word > span:nth-child(4) { color: var(--accent-yellow); }
-.rethink-word > span:nth-child(5) { color: var(--accent-red); }
-.rethink-word > span:nth-child(7) { color: var(--accent-green); }
+.rethink-word > span:nth-child(4) { color: var(--accent-blue); }
+.rethink-word > span:nth-child(2) { color: var(--accent-yellow); }
+.rethink-word > span:nth-child(3) { color: var(--accent-red); }
+.rethink-word > span:nth-child(5) { color: var(--accent-green); }
 .article h1 { font-size: clamp(2rem, 4.7vw, 2.9rem); line-height: 1.18; }
 p { margin: 0 0 1.15rem; }
 
