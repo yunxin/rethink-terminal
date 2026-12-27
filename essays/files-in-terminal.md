@@ -72,11 +72,11 @@ These features have made AgentTerm a drafting tool in its own right. [Try it](ht
 
 I’d have liked to open web pages in the terminal window too, just as I open documents. But at work, I may need an approved browser, a managed device or a managed app to sign in. Many companies already allow Chrome under their security policies.
 
-So I turned it around. I leave [AgentTerm’s side panel](https://github.com/albertwujj/agent-term/blob/main/docs/chrome-panel.md) open in Chrome. When I click a pull request link in my terminal, **the terminal follows me to the page**, whichever agent I’m using.
+So I turned it around. I leave [AgentTerm’s side panel](https://github.com/albertwujj/agent-term/blob/main/docs/chrome-panel.md) open in Chrome. When I click a link in my terminal, **the terminal follows me to the page**, whichever agent I’m using.
 
-If I follow a link someone shared in chat, I can start or resume a session right there in Chrome’s side panel.
+Sometimes I start from the other end. Someone sends me a pull request in chat. I open it in Chrome and start a session right there, with the link already in the first prompt.
 
-On a pull request about rate limits, a reviewer asks, “Can a client reset the count by reconnecting?” I select the question and ask my agent, “Do we have a test for this?”
+On this pull request about rate limits, a reviewer asks, “Can a client reset the count by reconnecting?” I select the question and ask my agent, “Do we have a test for this?”
 
 [![A reviewer’s question about reconnecting is selected on a pull request. I ask my agent to check for a test, with our conversation open in Chrome’s side panel.](assets/chrome-pull-request-3bc047ef015c.png)](assets/chrome-pull-request-3bc047ef015c.png)
 
