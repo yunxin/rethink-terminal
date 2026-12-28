@@ -77,3 +77,13 @@ I settled on a [soft limit of eight live sessions](https://github.com/albertwujj
 I switch between agents all day as I do with every other app: a glance at the Dock, a click, Cmd-Tab. My agents sit where the rest of my work sits, each with a distinct identity. As my sessions accumulate, I can keep track of them without feeling overwhelmed. It's a pleasure to use every day.
 
 [See AgentTerm’s session tiles and picker in action](https://github.com/albertwujj/agent-term#demo).
+
+## Garbage collection for my Chrome tabs, too
+
+*Update, December 2026*
+
+Once [my terminal started following me into Chrome](files-in-terminal.md#my-terminal-follows-me-into-chrome), I noticed how many tabs accumulated that way.
+
+If I never have to decide when to close a session, why should I have to remember to close all the tabs I opened for it?
+
+Now I can close those tabs with the AgentTerm window. If I just move on, AgentTerm closes them when it hides the window.

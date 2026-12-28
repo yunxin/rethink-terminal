@@ -70,6 +70,8 @@ These features have made AgentTerm a drafting tool in its own right. [Try it](ht
 
 ## My terminal follows me into Chrome
 
+*Update, December 2026*
+
 I’d have liked to open web pages in the terminal window too, just as I open documents. But at work, I may need an approved browser, a managed device or a managed app to sign in. Many companies already allow Chrome under their security policies.
 
 So I turned it around. I leave [AgentTerm’s side panel](https://github.com/albertwujj/agent-term/blob/main/docs/chrome-panel.md) open in Chrome. When I click a link in my terminal, **the terminal follows me to the page**, whichever agent I’m using.
@@ -82,6 +84,6 @@ On this pull request about rate limits, a reviewer asks, “Can a client reset t
 
 I can read my agent’s answer in the terminal panel and steer what it does next. During my review, the same panel stays open whether I scroll to another section or visit a new page.
 
-Often it’s easier for me to find the session than to pick out one pull request among a dozen GitHub tabs. In the Dock or on the taskbar, I recognize the session by [my own words](own-os-window.md#an-identity-for-each-lead-agent). From its window, one click takes me back to the last Chrome tab I used with that session. Choosing the session in AgentTerm’s picker takes me there too.
+It’s easier for me to find the session than to pick out one pull request among a dozen GitHub tabs. In the Dock, on the taskbar, in the OS app switcher or in AgentTerm’s picker, I recognize the session by [my own words](own-os-window.md#an-identity-for-each-lead-agent). From its window, one click takes me back to the page I was reading.
 
 That’s one less chance to get sidetracked.
