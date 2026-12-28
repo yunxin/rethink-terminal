@@ -46,19 +46,29 @@ Each window is a separate AgentTerm process, with its own renderer, shell and ag
 
 The windows self-coordinate, communicating through small files. Each window publishes its state in its own file. To ask another window to act, it leaves a request file, and the receiving window rechecks its own state before acting. Every write uses the usual atomic file rename. Files suit this better than direct IPC: communication is fully asynchronous and crash-resilient by construction.
 
-Every new window starts as a session picker. It reads those files to discover which sessions already have a Dock tile or taskbar button, which have hidden windows still running, and which need resuming. Picking a hidden session asks its window to show itself. Once that window is back, the picker's process exits. If the window's AgentTerm process was stopped to keep memory within the limit, or it crashed, the picker resumes the session in its own window.
+The session picker reads those files to discover which sessions already have a Dock tile or taskbar button, which have hidden windows still running, and which need resuming. Picking a hidden session asks its window to show itself. Once that window is back, the picker's process exits. If the original process has stopped or crashed, the picker resumes the session in its own window.
 
 A central manager can still complement the windows: each one already streams to [a hub I host](hub-across-machines.md), which shows them on my phone, across all my machines.
 
+## Garbage collection
+
+**I never have to decide when to close a session.** I can close the window as soon as I send an email. Depending on the reply, I might need that conversation with my agent again in ten minutes, next week, or never.
+
+If I leave the window open, AgentTerm eventually hides it for me. Either way, the agent keeps running, so I can return to it instantly. If I stay away from that session long enough, AgentTerm stops the process and frees the memory.
+
+I think of this as garbage collection for the processes behind my sessions. Its clock advances only while I'm working in AgentTerm. A weekend away doesn't count.
+
+When the reply comes, I type a few words I remember into the session picker. Whether the original process is still running or the CLI needs to resume the conversation, I do exactly the same thing.
+
 ## The challenges
 
-**Crowding.** If every window stayed in view, one window per session would soon overwhelm the taskbar. So AgentTerm keeps only the windows I'm using as tiles and buttons: when I open a new window, any window I haven't used for about an hour, with its agent idle, gives up its tile or taskbar button. I can also close a window to clear it from the Dock or taskbar right away. Either way, hiding the window leaves its shell and agent running. The window comes back when I pick it in the session picker with a few typed letters, or by itself when its agent finishes a turn. The hour is measured on a clock that moves only while I'm working in AgentTerm, so every window stays through a meeting or a night away.
+**Crowding.** When I open a window, AgentTerm hides idle windows I haven't used for about an hour. I can also close a window to clear it from the Dock or taskbar right away. A hidden window stays out of sight even when its agent finishes a turn.
 
-**Memory.** Each session currently keeps a full Electron instance, even while hidden. A small host process owning each session's terminal would let Electron exit while the shell and agent keep running, bringing a hidden session down to a few tens of MB plus its CLI. I'll build that when there's a need.
+**Memory.** Each live session keeps a full Electron instance, even while hidden. On my 8 GB Mac, an idle window takes about 110 to 150 MB of RAM after compression, plus its CLI.
 
-Today, on my 8 GB Mac, macOS compresses most of an idle window's memory, leaving about 110 to 150 MB in RAM, plus its CLI. My Mac and my Windows machine both handle it well.
+I set a soft limit of eight live sessions, including hidden ones. Above that, AgentTerm closes the least recently used hidden sessions first, waiting for work in progress to finish.
 
-Hidden sessions could all stay alive, but then their memory would add up, so I set a limit of 8 live sessions, hidden and visible together; past that, AgentTerm stops the process for the hidden session that has been idle the longest. I can still resume through its CLI when I pick it.
+Even with fewer than eight sessions, AgentTerm closes a session once it's been hidden and unused for 12 hours on that same clock. This can interrupt a background command.
 
 **Common prompt prefixes.** A prompt that opens with a URL, a file path or an @-mention would put the same letters on those tiles or buttons, such as "http", so AgentTerm skips to the part that differs: the last part of a URL, or a file name without its directories. More heuristics can be added as needed. In the rare case of a collision, different colors help separate them.
 
