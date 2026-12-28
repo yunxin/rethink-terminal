@@ -1,6 +1,6 @@
 # Why I give each lead agent its own OS window and icon
 
-My agent sessions accumulate. A few are active at any moment, one fixing a bug, another with a plan I haven't read yet, and I switch between them all day. Many more are waiting, some on a reply to an email I sent. I keep all of them, because almost any of them may need me again: a finished fix can have follow-ups days later.
+My agent sessions accumulate. A few are active at any moment, one fixing a bug, another with a plan I haven't read yet, and I switch between them all day. Many more are waiting, some on a reply to an email I sent. I might come back to any of them. Even a finished fix can have follow-ups days later.
 
 Most tools put every session inside one window: panes in tmux, tabs in a terminal, a sidebar or a grid in a manager app. A separate terminal window per agent gets closer, but those windows all look alike. In AgentTerm, **the window is the session: each one runs in its own process, with its own Dock tile or taskbar button**, on macOS and Windows. The tile, the window itself and its previews are each designed so I can tell my agents apart at a glance.
 
@@ -46,7 +46,7 @@ Each window is a separate AgentTerm process, with its own renderer, shell and ag
 
 The windows self-coordinate, communicating through small files. Each window publishes its state in its own file. To ask another window to act, it leaves a request file, and the receiving window rechecks its own state before acting. Every write uses the usual atomic file rename. Files suit this better than direct IPC: communication is fully asynchronous and crash-resilient by construction.
 
-The session picker reads those files to discover which sessions already have a Dock tile or taskbar button, which have hidden windows still running, and which need resuming. Picking a hidden session asks its window to show itself. Once that window is back, the picker's process exits. If the original process has stopped or crashed, the picker resumes the session in its own window.
+The session picker uses those same files to find a running session and bring its window forward, even if it's hidden.
 
 A central manager can still complement the windows: each one already streams to [a hub I host](hub-across-machines.md), which shows them on my phone, across all my machines.
 
@@ -62,13 +62,11 @@ When the reply comes, I type a few words I remember into the session picker. Whe
 
 ## The challenges
 
-**Crowding.** When I open a window, AgentTerm hides idle windows I haven't used for about an hour. I can also close a window to clear it from the Dock or taskbar right away. A hidden window stays out of sight even when its agent finishes a turn.
+**Crowding.** Before I know it, I've accumulated enough sessions to fill the Dock or taskbar. So when I open a window, AgentTerm hides idle ones.
 
 **Memory.** Each live session keeps a full Electron instance, even while hidden. On my 8 GB Mac, an idle window takes about 110 to 150 MB of RAM after compression, plus its CLI.
 
-I set a soft limit of eight live sessions, including hidden ones. Above that, AgentTerm closes the least recently used hidden sessions first, waiting for work in progress to finish.
-
-Even with fewer than eight sessions, AgentTerm closes a session once it's been hidden and unused for 12 hours on that same clock. This can interrupt a background command.
+I settled on a [soft limit of eight live sessions](https://github.com/albertwujj/agent-term/blob/main/docs/dev/auto-hide.md#cost). That's about as many windows as I'd want open at once anyway.
 
 **Common prompt prefixes.** A prompt that opens with a URL, a file path or an @-mention would put the same letters on those tiles or buttons, such as "http", so AgentTerm skips to the part that differs: the last part of a URL, or a file name without its directories. More heuristics can be added as needed. In the rare case of a collision, different colors help separate them.
 
